@@ -3,6 +3,18 @@
 Cada versión: la sección `## X.Y.Z` (sin otro texto en esa línea). Celta
 Hub muestra estas notas al ofrecer la actualización.
 
+## 1.7.0
+
+- Alarma KUBE: luces de posición al desarmar (30 s o hasta dar contacto) y al
+  armar (5 s), y estado de la alarma y de los seguros. Viene apagada: se activa
+  en Auto Hub › Vehículo › Alarma, solo con el circuito instalado.
+- Sin los cables de contacto y puerta, el módulo no entra en bajo consumo: las
+  teclas del volante siguen siempre activas.
+- Incluye la 1.6.0: señales del auto, luminosidad del panel y de las teclas, y
+  encendido automático de la pantalla.
+- Los 4 botones de prueba (GPIO 25, 26, 27 y 14) dejan de existir. Desconectar
+  lo que haya en esos pines antes de actualizar.
+
 ## 1.5.1
 
 - Corrige que todas las teclas del comando derecho salían como «mantener»:
