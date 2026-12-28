@@ -3,6 +3,14 @@
 Cada versión: la sección `## X.Y.Z` (sin otro texto en esa línea). Celta
 Hub muestra estas notas al ofrecer la actualización.
 
+## 1.7.1
+
+- Instalación básica (alarma sin los cables de contacto y puerta): el módulo
+  entra en bajo consumo mientras la alarma está armada y despierta al desarmar.
+  Con la alarma desarmada, las teclas del volante siguen siempre activas.
+- Si actualiza desde la 1.5.1 o anterior: desconectar antes lo que haya en los
+  GPIO 25, 26, 27 y 14. Los 4 botones de prueba ya no existen.
+
 ## 1.7.0
 
 - Alarma KUBE: luces de posición al desarmar (30 s o hasta dar contacto) y al

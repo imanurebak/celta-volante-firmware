@@ -54,7 +54,8 @@
  *     luces de posicion al desarmar / al armar (0 = no encender).
  *   Bajo consumo (desde 1.7.0): solo si alguna vez se vieron el contacto (D23)
  *   y la puerta (D27). Sin esos cables el ESP32 queda siempre despierto, para
- *   que las teclas del volante no dejen de andar.
+ *   que las teclas del volante no dejen de andar. Desde 1.7.1, con la alarma
+ *   activada y sin esos cables, duerme solo mientras esta armada.
  *
  * ALARMA KUBE (desde 1.7.0; apagada hasta activarla en Auto Hub):
  *   Entradas por H11L1 con 10 kOhm a 3,3 V (activas en LOW):
@@ -116,7 +117,7 @@
 
 #define VEHICLE_UUID "c3a1e8b5-4f2d-4c6a-9b1e-7d5f0a1c2e30"  // app Vehiculo: configuracion (texto, escritura)
 
-#define FIRMWARE_VERSION "1.7.0"
+#define FIRMWARE_VERSION "1.7.1"
 
 const int LED_PIN = 2;
 const unsigned long LONG_PRESS_MS = 600;  // mantener apretado este tiempo = "mantener"
@@ -783,9 +784,14 @@ void markSeen(const char* key, bool& seen) {
   own.end();
 }
 
-/** Bajo consumo permitido: contacto y puerta conectados, y nada de la alarma en curso. */
+/**
+ * Bajo consumo permitido: contacto y puerta conectados, y nada de la alarma en
+ * curso. Sin esos cables (instalacion basica), solo mientras la alarma esta
+ * armada: despierta al desarmar, asi las teclas del volante andan siempre.
+ */
 bool canSleep(unsigned long now) {
-  if (!ignitionSeen || !doorSeen) return false;
+  bool wired = ignitionSeen && doorSeen;
+  if (!wired && !(cfgAlarm && rtcArmed == 1)) return false;
   if (!cfgAlarm) return true;
   if (!alarmReady || courtesyOn || now - awakeAt < awakeMs) return false;
   // El Naranja tiene que estar quieto y anotado: de eso depende como despierta.
